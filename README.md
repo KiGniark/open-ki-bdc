@@ -1,4 +1,4 @@
-# Template de base donnée
+# Template de base de connaissance
 
 ## Objectifs
 
