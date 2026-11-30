@@ -11,7 +11,7 @@ tags: [processus, bdc, consultation]
 owner: kt
 status: stable
 generated: { by: "human:kt", at: "2026-11-29" }
-verified: { by: "human:kt", at: "2026-11-29" }
+verified: { by: "human:kt", at: "2026-11-30" }
 stale_after: "2027-05-30"
 ---
 
@@ -44,13 +44,20 @@ et n'apporte que l'invocation.
 sur tout son contenu (`4-savoirs/base-de-connaissance/gestion.md`).
 
 **`0-bannette` n'est pas la base** : ce sont des sujets en suspens. La bannette se
-lit pour savoir **ce qui est en cours de tri** et ce qui **manque** ; elle a une
+lit pour savoir **ce qui est en cours de priorisation** et ce qui **manque** ; elle a une
 autorité basse. Une affirmation de la bannette se cite comme *en suspens*.
 
 **Les règles de la base** : `AGENTS.md` et
 `4-savoirs/base-de-connaissance/gestion.md`. Les processus sont
-`4-savoirs/base-de-connaissance/guide-de-pensees.md` et
-`4-savoirs/base-de-connaissance/priorisation-bannette.md`.
+`4-savoirs/base-de-connaissance/guide-de-pensees.md` (sujets),
+`4-savoirs/base-de-connaissance/priorisation-bannette.md` (priorités) et
+`4-savoirs/base-de-connaissance/fin-de-session.md` (clôture de session et trace).
+
+**Le point d'entrée d'un dossier est sa fiche** `nom-du-dossier/nom-du-dossier.md`
+(`4-savoirs/base-de-connaissance/gestion.md`, § Fiche de contexte). L'ordre de lecture
+au début d'une session est : `AGENTS.md` → la fiche du dossier concerné →
+`memory.md`. **`memory.md` est la trace des sessions : son contenu n'est jamais
+l'autorité.** Ce qui est vrai se lit dans la fiche et dans `AGENTS.md`.
 
 **Statuts à lire, pas à déduire** : un texte n'a pas d'autorité parce qu'il est
 écrit dans la base. Le plus récent **n'est pas le plus autoritaire** : une note
@@ -58,19 +65,29 @@ spéculative d'aujourd'hui n'écrase pas une décision posée il y a six mois. L
 supersession n'est pas écrite dans la BDC, donc **la contradiction se signale,
 jamais ne se tranche** par l'agent.
 
+**La file d'autorité est posée le 30 nov. 2026** : **humain > recherche > date de
+modification**, pondérée à la marche de recherche (`1-projets` > `2-intentions` >
+`3-concepts` > `4-savoirs` > `5-accomplissements` > `0-bannette` > externe). La date
+est **en dernier** : elle départage, elle ne tranche pas. La file se lit dans
+`1-projets/0-bdc/autorite-des-elements-de-la-base.md` (statut `draft` — le sens de
+« humain » n'est pas tranché). **Elle ne change pas la règle ci-dessus : elle la
+renforce.** Ce qui autorise une fiche est le `oui explicite` du propriétaire, pas sa
+date ; le préfixe de la racine est un **rang de triage**, pas une autorité.
+
 ## Déclencheur
 
 **Quand une question porte sur un sujet de la base** : la vie, un projet, une
 intention, un savoir, une pratique, un coaching, un concept, un choix, un
 historique, un état d'un système. Le skill se charge **avant** de répondre.
 
-**Ne pas l'utiliser pour** : le tri de la bannette (`@priorisation-bannette`), la
-clarification d'un sujet à affiner ou clore (`@guide-de-pensees`), le code hors de
+**Ne pas l'utiliser pour** : la priorisation de la bannette (`@priorisation-bannette`), la
+clarification d'un sujet à affiner ou clore (`@guide-de-pensees`), la clôture d'une
+session (`@fin-de-session`), le code hors de
 la base, la lecture d'un fichier que l'utilisateur vient d'écrire sous ses yeux.
 
 **Toute session de consultation est en lecture seule.** Écrire dans la base se
-fait par `@guide-de-pensees` (sujets) ou `@priorisation-bannette` (priorités), jamais par
-ce processus.
+fait par `@guide-de-pensees` (sujets), `@priorisation-bannette` (priorités) ou
+`@fin-de-session` (clôture de session), jamais par ce processus.
 
 ## Étapes
 
@@ -121,16 +138,20 @@ base. L'ordre des recherches est donc :
 
 **La recherche sur les noms est précise, la recherche sur le contenu est bruyante.**
 Mesuré : `find -iname "*nora*` donne 3 hits exacts ; `grep -ril "nora"` remonte
-les journaux (`0-bannette/2-basse/8-journal/`), les archives et des mentions
+les journaux (`0-bannette/8-entrees-a-promouvoir/`), les archives et des mentions
 d'auteurs. Le contenu trouvé sert à **déclencher une lecture**, pas à désigner un
-sujet. `8-journal` et `8-archives` sont **autorité basse** : une mention y existe,
-le sujet n'y vit pas.
+sujet. `8-entrees-a-promouvoir`, `8-archives` et `2-intentions/journal/` sont **autorité
+basse** : une mention y existe, le sujet n'y vit pas.
 
 ### Étape 4 — Lire en entier
 
 **Un fichier = un sujet.** Les fichiers trouvés se lisent **en entier**. Le passage
 collant ne fait pas une réponse : la section d'à côté porte souvent la condition,
 l'exception, la date.
+
+**La fiche `nom-du-dossier/nom-du-dossier.md` se lit en premier** dans un dossier
+touché : elle porte de quoi il s'agit, où j'en suis, la prochaine action, les décisions
+prises et les liens.
 
 2 à 3 sauts de liens maximum. Au-delà, dire « la base est plus profonde ici » et
 demander.

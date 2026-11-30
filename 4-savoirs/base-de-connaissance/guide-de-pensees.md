@@ -50,7 +50,7 @@ Le processus se déclenche quand **l'une** des 3 conditions est vraie :
    priorité** ;
 3. il invoque `@guide-de-pensees` (opencode) ou `/skill:guide-de-pensees` (pi).
 
-**Ne pas l'utiliser pour** : le tri de la bannette (`@priorisation-bannette`), une consultation
+**Ne pas l'utiliser pour** : la priorisation de la bannette (`@priorisation-bannette`), une consultation
 simple (`@consultation`), le code hors de la base, du travail de rédaction longue
 (voir le cas d'échec 7).
 
@@ -156,8 +156,26 @@ La synthèse, dans cet ordre :
    existant ne convient, et dis pourquoi.
 
 **La question du statut se pose à cette étape.** `priorisation-bannette` pose des priorités,
-il ne pose pas le statut : la destination d'une sortie **est** le statut
-(`1-projets` / `2-intentions` / `4-savoirs` / `5-accomplissements`).
+il ne pose pas le statut : la destination d'une sortie **est** le statut. L'ordre de
+proposition est un ordre fixe avec **arrêt au premier oui** — c'est ce qui supprime la
+double maison :
+
+1. « Est-ce que ça fait avancer un **projet** en cours ou futur ? » → `1-projets`
+2. « Est-ce que ça relève d'une **intention**, d'un centre d'intérêt à garder toute la
+   vie ? » → `2-intentions`
+3. « Est-ce que c'est un **concept** — une définition, un cadre, un mot que j'utilise
+   pour penser ? » → `3-concepts`
+4. « Est-ce que ça me servira plus tard, **consultatif** ? » → `4-savoirs`
+5. « Est-ce que c'est **terminé** ? » → `5-accomplissements`
+
+**Le critère de l'action est la question 2** : à la question 2, `IF` l'hésitation est entre
+intention et savoir → « **tu agis dessus, ou tu consultes ?** » — tu agis → `2-intentions`,
+tu consultes → `4-savoirs`.
+
+**Défauts sûrs** : pas de premier oui → la sortie **reste dans `0-bannette`** (la bannette
+est l'Inbox de la base). « **Inutilisable** » n'a pas de maison : **demande de suppression**
+(`4-savoirs/base-de-connaissance/gestion.md`, « Sortie de la bannette »), l'historique garde
+le contenu.
 
 **Steelman, puis premortem**, sur 4 sorties seulement : **une décision de projet, une
 intention, un arbitrage de priorité, un concept**. Pas sur une reformulation, ni sur
@@ -171,12 +189,16 @@ l'étape 2 sur ce point, puis re-propose une synthèse.
 
 ### Étape 5 — Écrire
 
-- **Action** : écrire, **seulement après le oui explicite** à la synthèse.
+- **Action** : écrire, **seulement après le oui explicite** à la synthèse, **puis
+  appeler `@fin-de-session`** (§ Journalisation).
 - **Entrée** : le `oui`.
-- **Sortie** : les fichiers écrits, le résumé type diff, l'entrée de journalisation.
+- **Sortie** : les fichiers écrits, le résumé type diff, **et la fin de session**
+  (l'entrée de `memory.md` écrite par `@fin-de-session`).
 
 Écrire les réponses dans les fichiers identifiés, **en gardant sa formulation** —
-verbatim quand c'est une décision, une définition, une intention. Edits **minimaux et
+verbatim quand c'est une décision, une définition, une intention. **La fiche de
+contexte `nom-du-dossier/nom-du-dossier.md` du dossier concerné est une destination :
+elle est réécrite, pas appendue.** Edits **minimaux et
 additifs** : ne restructure pas le texte autour, n'ajoute pas de commentaire, ne range
 pas les fichiers non concernés. Respecte le **préfixe** (`AGENTS.md` et
 `4-savoirs/base-de-connaissance/gestion.md`) : si la priorité change, **renomme** le
@@ -249,8 +271,8 @@ les porte, ils n'y sont pas copiés :
   `5-accomplissements`.
 - **Hygiène** : **un sujet par session**. **Peu de questions, de bonnes questions** :
   une session qui se termine après 3 questions est valide.
-- **Hygiène** : cocher une case de `1-projets/0-bdc.md` **seulement si la session le
-  décide explicitement**.
+- **Hygiène** : cocher une case de `1-projets/0-bdc/0-bdc.md` **seulement si la session
+  le décide explicitement**.
 
 ## Anti-patterns du guide
 
@@ -273,23 +295,28 @@ close quand **les 5 items sont vrais** :
 3. les fichiers écrits portent **ses mots** verbatim ;
 4. les **préfixes sont à jour** et les fichiers renommés par `git mv` **après**
    vérification des liens entrants ;
-5. la reprise porte la **journalisation**.
+5. la reprise **pointe** l'entrée de `memory.md` écrite par `@fin-de-session`.
 
 **Sans les 5, la session n'est pas close.**
 
 ## Journalisation
 
-Cinq champs, écrits dans le fichier de reprise : `date`, `session`, `sujet`,
-`préfixe avant/après`, `fichiers touchés`.
+**La journalisation vit dans `memory.md`, pas dans la reprise.** Elle est écrite par
+`@fin-de-session` (`4-savoirs/base-de-connaissance/fin-de-session.md`) : une entrée par
+session, **6 lignes maximum, la plus récente en tête**, plafond de 20 sessions,
+suppression **après promotion** dans la fiche de contexte. `memory.md` est **la trace** :
+son contenu n'est **jamais** l'autorité.
 
 Le fichier de reprise vit dans la bannette, **priorité 0**, format
 `0-bannette/0-<date>-<sujet>.md`. Il porte **la file, l'ouvert, là où on s'est
 arrêté, et les points posés** — pas le contenu posé. Sections : `Cible` (une ligne :
 ce qui prouvera que le sujet est clos), `File`, `Posé`, `Ouvert`,
-`Là où on s'est arrêté`, `Journalisation` — avec la ligne `Session : <sessionID>`.
+`Là où on s'est arrêté`, `Journalisation` — la section **pointe** l'entrée de
+`memory.md` (`Journal : memory.md — <date> <sujet>`) et garde la ligne
+`Session : <sessionID>`.
 
-**Le résumé type diff de fin d'étape 5 est l'entrée de journal**, pas une sortie
-séparée.
+**Le résumé type diff de fin d'étape 5 est l'entrée de `memory.md`**
+(écrite par `@fin-de-session`), pas une sortie séparée dans la reprise.
 
 ## Références (config)
 
